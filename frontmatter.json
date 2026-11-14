@@ -1,0 +1,57 @@
+{
+  "$schema": "https://frontmatter.codes/frontmatter.schema.json",
+  "frontMatter.framework.id": "hugo",
+  "frontMatter.content.publicFolder": "static",
+  "frontMatter.taxonomy.dateFormat": "yyyy-MM-dd'T'HH:mm:ssXXX",
+  "frontMatter.content.draftField": {
+    "name": "draft",
+    "type": "boolean"
+  },
+  "frontMatter.content.pageFolders": [
+    {
+      "title": "文章",
+      "path": "[[workspace]]/content/posts",
+      "excludePaths": ["_index.md"],
+      "contentTypes": ["default"]
+    }
+  ],
+  "frontMatter.taxonomy.contentTypes": [
+    {
+      "name": "default",
+      "filePrefix": "{{year}}-{{month}}-{{day}}",
+      "fields": [
+        {
+          "name": "title",
+          "title": "标题",
+          "type": "string",
+          "single": true,
+          "required": true
+        },
+        {
+          "name": "date",
+          "title": "日期",
+          "type": "datetime",
+          "single": true,
+          "default": "{{now}}",
+          "isPublishDate": true,
+          "required": true
+        },
+        {
+          "name": "description",
+          "title": "摘要",
+          "type": "string",
+          "single": true,
+          "description": "显示在文章列表和搜索结果里，一到两句话"
+        },
+        {
+          "name": "draft",
+          "title": "草稿",
+          "type": "draft"
+        }
+      ]
+    }
+  ],
+  "frontMatter.media.pasteFolder": "[[workspace]]/static/assets",
+  "frontMatter.media.pasteBehavior": "auto",
+  "frontMatter.media.pasteFileName": "image-{date}-{time}"
+}

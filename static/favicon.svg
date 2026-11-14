@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="站点图标">
+  <rect width="32" height="32" rx="7" fill="#1a1a18"/>
+  <rect x="8" y="9.6" width="16" height="2.8" rx="1.4" fill="#b4442e"/>
+  <rect x="8" y="14.9" width="11" height="2.8" rx="1.4" fill="#fbfaf7" opacity=".58"/>
+  <rect x="8" y="20.2" width="14" height="2.8" rx="1.4" fill="#fbfaf7" opacity=".34"/>
+</svg>

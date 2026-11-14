@@ -1,0 +1,9 @@
+<header class="topbar">
+  <a class="brand" href="{{ "/" | relURL }}">{{ site.Params.brand | default site.Title }}</a>
+  <nav class="nav">
+    <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>文章</a>
+    <a href="{{ "/" | relURL }}#about">关于</a>
+    <a href="{{ "koyomi/" | relURL }}"{{ if hasPrefix .RelPermalink "/koyomi/" }} aria-current="page"{{ end }}>项目</a>
+    <a href="{{ "game/" | relURL }}"{{ if hasPrefix .RelPermalink "/game/" }} aria-current="page"{{ end }}>游戏</a>
+  </nav>
+</header>

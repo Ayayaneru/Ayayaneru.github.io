@@ -1,0 +1,32 @@
+# Hugo 构建产物（由 GitHub Actions 生成，不提交）
+public/
+resources/_gen/
+.hugo_build.lock
+
+# 本地工具（hugo.exe 不进仓库）
+.tools/
+
+# Front Matter 扩展的本地数据库
+.frontmatter/
+
+# 依赖（Hugo 项目本身没有，留着防止误提交）
+node_modules/
+
+# 其他构建产物
+dist/
+build/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# 日志
+*.log
+
+# 本地临时文件
+.local/

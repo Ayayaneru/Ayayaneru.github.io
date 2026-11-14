@@ -1,0 +1,128 @@
+{{ define "head" }}
+<style>
+  .koyomi-lead { font-size: 17px; color: var(--ink-2); max-width: 40em; }
+  .koyomi-lead p { margin: 0 0 16px; }
+  .koyomi-lead p:last-child { margin-bottom: 0; }
+
+  .koyomi-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .koyomi-facts li {
+    font-size: 13px;
+    color: var(--muted);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 4px 12px;
+  }
+
+  .koyomi-demo-wrap { display: flex; justify-content: center; padding: 8px 0 4px; }
+
+  .koyomi-phone {
+    width: 390px;
+    height: 780px;
+    max-width: 100%;
+    border: 9px solid #1a1a18;
+    border-radius: 36px;
+    background: #1a1a18;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .45);
+  }
+
+  .koyomi-phone iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #faf9f7;
+  }
+
+  .koyomi-note { font-size: 14px; color: var(--muted); text-align: center; margin: 14px 0 0; }
+
+  .koyomi-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .koyomi-shots img {
+    width: 100%;
+    display: block;
+    border-radius: var(--radius);
+    border: 1px solid var(--rule);
+  }
+
+  .koyomi-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+  .koyomi-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    transition: opacity .18s ease;
+  }
+  .koyomi-btn:hover { opacity: .88; }
+  .koyomi-btn.ghost { background: transparent; color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .koyomi-phone { display: none; }
+    .koyomi-shots { grid-template-columns: 1fr; }
+  }
+</style>
+{{ end }}
+
+{{ define "main" }}
+
+<div class="post-head">
+  <h1>{{ .Title }}</h1>
+  <div class="post-meta">本地优先 · Vue 3 / Vite / Capacitor</div>
+</div>
+
+<section>
+  <div class="koyomi-lead">
+    <p>日程、周期任务、日记、密码库，还有一个能直接读写这些数据的 LLM。数据全部存在浏览器本地（IndexedDB），不上传服务器。</p>
+    <p>下面是构建产物直接跑在网页里的版本，和 Android 包共用同一套代码。第一次打开是空的，可以随便建几条试试。</p>
+  </div>
+  <ul class="koyomi-facts">
+    <li>离线可用</li>
+    <li>数据本地存储</li>
+    <li>日程 / 任务 / 日记 / 密码</li>
+    <li>可选 LLM 助手</li>
+  </ul>
+</section>
+
+<section>
+  <div class="section-head"><h2>在线预览</h2></div>
+  <div class="koyomi-demo-wrap">
+    <div class="koyomi-phone">
+      <iframe src="{{ "koyomi/app/" | relURL }}" title="Koyomi 在线预览" loading="lazy"></iframe>
+    </div>
+  </div>
+  <p class="koyomi-note">窄屏建议 <a href="{{ "koyomi/app/" | relURL }}">全屏打开</a>；桌面端可以直接在上面操作。</p>
+</section>
+
+<section>
+  <div class="section-head"><h2>截图</h2></div>
+  <div class="koyomi-shots">
+    <img src="{{ "assets/koyomi-home.png" | relURL }}" alt="Koyomi 首页" loading="lazy">
+    <img src="{{ "assets/koyomi-schedule.png" | relURL }}" alt="Koyomi 日程" loading="lazy">
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><h2>说明</h2></div>
+  <div class="koyomi-lead">
+    <p>数据只存在你自己的浏览器里，换设备或清缓存就没了，和 Android 包的数据也不互通。</p>
+    <p>AI 对话需要在设置里填一个允许浏览器跨域的接口地址——静态页面没有代理。本地提醒只在 Android 包里生效。</p>
+  </div>
+  <div class="koyomi-actions">
+    <a class="koyomi-btn" href="{{ "koyomi/app/" | relURL }}">全屏打开</a>
+    <a class="koyomi-btn ghost" href="https://github.com/Ayayaneru/koyomi-web" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+  </div>
+</section>
+
+{{ end }}

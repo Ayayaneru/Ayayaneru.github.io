@@ -1,0 +1,14 @@
+{
+  "name": "danmaku-stg",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "东方风弹幕 STG —— 零依赖、纯静态、可部署到 GitHub Pages / Cloudflare Pages",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node tools/smoke.mjs",
+    "status": "node tools/status.mjs",
+    "stop": "node tools/stop.mjs"
+  }
+}

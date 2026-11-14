@@ -1,0 +1,29 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+
+{{- $title := printf "%s · %s" .Title site.Title -}}
+{{- if .IsHome -}}
+  {{- $title = printf "%s · %s" site.Title (site.Params.author | default site.Params.tagline) -}}
+{{- end -}}
+{{- if eq .Kind "404" -}}
+  {{- $title = printf "页面不存在 · %s" site.Title -}}
+{{- end -}}
+<title>{{ $title }}</title>
+
+{{- $desc := .Description | default site.Params.description -}}
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.author | default site.Params.brand | default site.Title }}">
+
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ "assets/style.css" | relURL }}">
+<link rel="alternate" type="application/rss+xml" href="{{ "feed.xml" | absURL }}" title="{{ site.Title }}">
+
+{{- if ne .Kind "404" }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{ partial "opengraph.html" . }}
+{{ partial "twitter_cards.html" . }}
+{{ partial "jsonld.html" . }}
+{{- else }}
+<meta name="robots" content="noindex">
+{{- end }}

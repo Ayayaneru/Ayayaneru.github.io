@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+{{ partial "head.html" . }}
+{{ block "head" . }}{{ end }}
+</head>
+<body>
+
+<div class="wrap">
+
+{{ partial "header.html" . }}
+
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+
+{{ block "footer" . }}
+<footer class="footer">
+  <span>{{ site.Params.footerLeft }}</span>
+  <span>{{ site.Params.footerRight }}</span>
+</footer>
+{{ end }}
+
+</div>
+
+{{ block "scripts" . }}{{ end }}
+</body>
+</html>

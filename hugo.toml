@@ -1,0 +1,52 @@
+# ============================================================
+#  站点配置。改名字、简介、链接只改这里。
+#  本地预览：双击 preview.cmd，或 .tools\hugo.exe server
+# ============================================================
+
+baseURL = "https://ayayaneru.github.io/"
+title = "寝る"
+locale = "zh-CN"
+defaultContentLanguage = "zh-cn"
+timeZone = "Asia/Shanghai"
+enableRobotsTXT = true
+
+# 暂时不用标签/分类，关掉自动生成的 taxonomy 页
+disableKinds = ["taxonomy", "term"]
+
+# 首页输出 HTML + RSS；栏目页只要 HTML，避免多出 /posts/feed.xml
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML"]
+
+# RSS 输出到 /feed.xml（Hugo 默认是 /index.xml）
+[outputFormats.RSS]
+  mediaType = "application/rss+xml"
+  baseName = "feed"
+
+[params]
+  # 作者名（页面的 author / 首屏 h1）
+  author = "Ayayaneru"
+
+  # 一句话介绍，显示在名字下面，也作为首页的 meta description
+  tagline = "写代码、折腾服务器，偶尔写点东西。"
+  description = "写代码、折腾服务器，偶尔写点东西。"
+
+  # 页头左侧的文字
+  brand = "寝る"
+
+  # 页脚左边的文字 / 右边的说明
+  footerLeft = "© 2026 Ayayaneru"
+  footerRight = "Hugo 生成 · 纯静态页面"
+
+  # 社交链接。不要的整段删掉（注意别留空表）
+  [[params.links]]
+    label = "GitHub"
+    url = "https://github.com/Ayayaneru"
+
+[markup]
+  [markup.goldmark.renderer]
+    # 允许在 markdown 里直接写 HTML（和原来 marked 的行为一致）
+    unsafe = true
+  [markup.highlight]
+    # 不做语法高亮，代码块保持纯文本，颜色交给 style.css（深色模式才不会被冲掉）
+    codeFences = false
