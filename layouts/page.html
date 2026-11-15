@@ -1,14 +1,19 @@
 {{ define "main" }}
 
 <a class="back" href="{{ "/" | relURL }}">
-  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8l5-5"/></svg>
+  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13L5 8l5-5"/></svg>
   全部文章
 </a>
 
 <article>
   <div class="post-head">
+    <p class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <span class="sep">/</span>
+      <span>{{ countrunes .Plain }} 字</span>
+    </p>
     <h1>{{ .Title }}</h1>
-    <div class="post-meta">{{ .Date.Format "2006-01-02" }}{{ with site.Title }} · {{ . }}{{ end }}</div>
+    {{ with .Description }}<p class="post-sub">{{ . }}</p>{{ end }}
   </div>
   <div class="prose">
     {{ .Content }}
@@ -20,6 +25,6 @@
 {{ define "footer" }}
 <footer class="footer">
   <span>{{ site.Params.footerLeft }}</span>
-  <span><a href="{{ "/" | relURL }}">← 返回首页</a></span>
+  <span><a href="{{ "/" | relURL }}">返回首页</a></span>
 </footer>
 {{ end }}

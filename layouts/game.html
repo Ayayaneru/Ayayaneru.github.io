@@ -1,96 +1,9 @@
-{{ define "head" }}
-<style>
-  .game-intro {
-    font-size: 16px;
-    color: var(--ink-2);
-    max-width: 42em;
-  }
-  .game-intro p { margin: 0 0 14px; }
-  .game-intro p:last-child { margin-bottom: 0; }
-  .game-intro code {
-    font-family: var(--font-mono);
-    font-size: .88em;
-    padding: 1px 5px;
-    border-radius: 4px;
-    background: var(--bg-soft);
-    border: 1px solid var(--rule);
-  }
-
-  .game-frame-wrap { display: flex; justify-content: center; padding: 4px 0; }
-
-  .game-frame {
-    width: 360px;
-    height: 600px;
-    max-width: 100%;
-    border-radius: 18px;
-    overflow: hidden;
-    background: #05060f;
-    box-shadow:
-      0 0 0 1px rgba(0, 0, 0, .06),
-      0 1px 2px rgba(0, 0, 0, .08),
-      0 26px 60px -28px rgba(0, 0, 0, .55);
-  }
-
-  .game-frame iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-
-  .game-keys {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 16px;
-    justify-content: center;
-    margin: 16px 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .game-keys b { color: var(--ink-2); font-weight: 600; margin-right: 4px; }
-
-  kbd {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    padding: 1px 5px;
-    border: 1px solid var(--rule);
-    border-bottom-width: 2px;
-    border-radius: 4px;
-    background: var(--bg-soft);
-    color: var(--ink-2);
-  }
-
-  .game-note {
-    margin: 12px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-    text-align: center;
-    line-height: 1.9;
-  }
-
-  @media (max-width: 760px) {
-    /* 手机上让游戏排到介绍前面，少滚一屏 */
-    main { display: flex; flex-direction: column; }
-    .post-head { padding: 28px 0 16px; }
-    .game-intro-section { order: 2; margin-top: 8px; }
-    .game-play { order: 1; }
-    .game-frame {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 3 / 5;
-      border-radius: 12px;
-    }
-  }
-</style>
-{{ end }}
-
 {{ define "main" }}
 
 <div class="post-head">
+  <p class="kicker">GAME</p>
   <h1>{{ .Title }}</h1>
-  <div class="post-meta">竖屏弹幕 · 纯 Canvas · 零依赖</div>
+  <p class="post-meta">竖屏弹幕 · 纯 Canvas · 零依赖</p>
 </div>
 
 <section class="game-intro-section">
