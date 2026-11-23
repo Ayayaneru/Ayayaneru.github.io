@@ -1,1 +1,0 @@
-import{U as e,Y as t,f as n,tt as r}from"./db-BSMKIYnP.js";function i(i,a){let o=r(),s=null,c=t(i,e=>{s?.unsubscribe(),s=n(()=>a(e)).subscribe({next:e=>{o.value=e},error:e=>console.error(`[liveQuery]`,e)})},{immediate:!0});return e(()=>{c(),s?.unsubscribe()}),o}export{i as t};

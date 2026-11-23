@@ -1,0 +1,1 @@
+import{H as e,U as t,f as n,tt as r}from"./db-DOICeXeI.js";function i(i){let a=r(),o=null;return e(()=>{o=n(i).subscribe({next:e=>{a.value=e},error:e=>console.error(`[liveQuery]`,e)})}),t(()=>o?.unsubscribe()),a}export{i as t};
