@@ -230,24 +230,7 @@ Koyomi 网页版本身的限制：
 
 ---
 
-## 十、和旧版的差异
-
-| | 旧版 | 现在 |
-| --- | --- | --- |
-| 构建 | 无 | Hugo，构建期生成 HTML |
-| 正文 | 浏览器 `fetch` markdown + marked | 构建时写进 HTML |
-| 发文 | md + `posts.js` 两处登记 | 只写一个 md |
-| 文章 URL | `post.html?p=xxx.md` | `/posts/xxx/` |
-| 搜索 | 基本为零 | 每篇独立 HTML + sitemap + feed + OG |
-| 路由 | 静态文件 | Hugo 生成 |
-
-旧的 `post.html?p=` 链接会 404。如果以后有人反馈旧链接，可以加一个跳转页。
-
-`config.js`、`posts/posts.js`、`assets/app.js`、`assets/post.js`、`assets/vendor/marked.min.js`、`serve.js` 都已删除。
-
----
-
-## 十一、还可以做什么
+## 十、还可以做什么
 
 - 文章标签/分类（Hugo 的 taxonomy，加几行配置）
 - 站内搜索（Pagefind，构建后生成索引）
