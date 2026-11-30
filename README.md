@@ -1,6 +1,6 @@
 # 个人主页 / 博客
 
-Hugo 生成的静态站：首页、文章列表、一个弹幕小游戏。构建产物是纯 HTML / CSS / JS，运行时没有框架、没有外部依赖。
+Hugo 生成的静态站：首页、文章列表，以及项目、游戏、关于三个独立页面。构建产物是纯 HTML / CSS / JS，运行时没有框架、没有外部依赖。
 
 - **线上**：<https://ayayaneru.github.io/>
 - **本地预览**：双击 `preview.cmd` 启动服务，再打开 <http://localhost:8080/>
@@ -24,9 +24,10 @@ personal-site/
 ├── hugo.toml                 站点配置：名字、简介、链接、RSS
 ├── frontmatter.json          VS Code 写作面板的配置（内容类型、图片目录）
 ├── content/
-│   ├── _index.md             首页「关于」里的正文
+│   ├── _index.md             首页 front matter（站名、简介）
 │   ├── koyomi.md             项目页 /koyomi/
 │   ├── game.md               游戏页 /game/
+│   ├── about.md              关于页 /about/
 │   └── posts/
 │       ├── _index.md         文章列表页 /posts/
 │       └── *.md              文章正文
@@ -38,6 +39,7 @@ personal-site/
 │   ├── section.html          列表页
 │   ├── koyomi.html           项目页布局（手机框 iframe）
 │   ├── game.html             游戏页布局（3:5 iframe）
+│   ├── about.html            关于页布局
 │   ├── 404.html              404
 │   ├── robots.txt            /robots.txt
 │   └── _partials/
@@ -117,7 +119,7 @@ personal-site/
 | 想改什么 | 改哪里 |
 | --- | --- |
 | 名字、简介、GitHub/邮箱链接 | `hugo.toml` 的 `[params]` |
-| 首页「关于」的正文 | `content/_index.md` |
+| 关于页的正文 | `content/about.md` |
 | 页头导航、页脚 | `layouts/_partials/header.html`、`layouts/baseof.html` |
 | 配色、字体、宽度 | `static/assets/style.css` 顶部 `:root` |
 | 文章页结构 | `layouts/page.html` |

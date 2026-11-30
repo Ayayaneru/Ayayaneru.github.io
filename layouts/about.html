@@ -1,0 +1,15 @@
+{{ define "main" }}
+
+<div class="post-head">
+  <p class="kicker">ABOUT</p>
+  <h1>{{ .Title }}</h1>
+  <p class="post-meta">{{ site.Params.tagline }}</p>
+</div>
+
+<section>
+  <div class="about">
+    {{ .Content }}
+  </div>
+</section>
+
+{{ end }}
